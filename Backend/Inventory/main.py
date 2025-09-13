@@ -6,17 +6,18 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins= ['http://localhost:3000'],
+    allow_origins= ['*'],
     allow_methods=['*'],
-    allow_headers=['*']
+    allow_headers=['*'],
+    allow_credentials=True
 
 )
 
 
 redis = get_redis_connection(
-    host = #use your host,
-    port = #use your port,
-    password = #use your password,
+    host = "redis-container",
+    port =6379,
+    password ="",
     decode_responses = True
 )
 

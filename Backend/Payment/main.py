@@ -10,7 +10,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins= ['http://localhost:3000'],
+    allow_origins= ['*'],
     allow_methods=['*'],
     allow_headers=['*']
 
@@ -18,9 +18,9 @@ app.add_middleware(
 
 #each microservice need its own database
 redis = get_redis_connection(
-    host = #use your host here,
-    port = #use your port,
-    password = #use your password,
+    host = "redis-container",
+    port = 6379,
+    password = "",
     decode_responses = True
 )
 
@@ -45,7 +45,7 @@ def get(pk: str):
 async def create(request:Request, background_tasks: BackgroundTasks): #id, quantity
     body = await request.json()
 
-    req = requests.get('http://localhost:8000/products/%s' %body['id'])
+    req = requests.get('http://backend-container:8000/products/%s' %body['id'])
     product = req.json()
 
     order = Order(
